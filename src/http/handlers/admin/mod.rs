@@ -1,0 +1,9 @@
+pub mod dashboard;
+pub mod folios;
+pub mod guests;
+pub mod housekeeping;
+pub mod night_audit;
+pub mod reservation_actions;
+pub mod reservations;
+pub mod rooms;
+pub mod staff;

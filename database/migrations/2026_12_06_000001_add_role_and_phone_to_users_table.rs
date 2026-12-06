@@ -1,0 +1,15 @@
+use laravel::db::AnyTransaction;
+
+pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
+    tx.schema()
+        .alter("users", |table| {
+            table.string("phone").length(32).nullable();
+            table
+                .string("role")
+                .length(32)
+                .default("guest")
+                .index();
+            table.boolean("is_active").default(true);
+        })
+        .await
+}
